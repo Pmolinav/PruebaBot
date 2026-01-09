@@ -1,6 +1,7 @@
 import requests
 import os
 import json
+import random
 from datetime import datetime
 
 # Configuración
@@ -112,11 +113,18 @@ class PolymarketBot:
 
         return opportunities
 
-    def format_market_display(self, markets):
-        print(f"\nMercados activos – {datetime.now()}")
+    def format_market_display(self, markets, sample_size=10):
+        print(f"\nEJemplo de mercados activos – {datetime.now()}")
         print("-" * 80)
+        print()
 
-        for m in markets[:10]:
+        # Tomar una muestra aleatoria
+        if len(markets) > sample_size:
+            sample_markets = random.sample(markets, sample_size)
+        else:
+            sample_markets = markets
+
+        for m in sample_markets:
             # Convertir strings JSON a listas
             try:
                 prices_json = m.get("outcomePrices", "[]")
@@ -149,7 +157,7 @@ def main():
     
     # Preguntar cuántas páginas buscar
     try:
-        pages = int(input("\n¿Cuántas páginas quieres buscar? (50 mercados por página): "))
+        pages = int(input("\n¿Cuántas páginas quieres buscar? (100 mercados por página): "))
         if pages <= 0:
             print("Debes introducir un número positivo. Usando 1 página por defecto.")
             pages = 1
